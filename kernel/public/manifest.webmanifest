@@ -1,0 +1,14 @@
+{
+  "name": "查到 · 小组查经",
+  "short_name": "查到",
+  "description": "66 卷 1,189 章归纳法小组查经，离线可用、跨端同步。",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF4E4",
+  "theme_color": "#FBF4E4",
+  "icons": [
+    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

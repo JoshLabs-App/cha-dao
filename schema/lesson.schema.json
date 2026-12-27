@@ -1,0 +1,699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/bible-study/lesson.schema.json",
+  "title": "查经课程 (Lesson)",
+  "description": "一课小组查经的结构化表示。字段顺序对应归纳法四步：观察→解释→神学综合→应用。",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "passage",
+    "genre",
+    "bigIdea",
+    "objectives",
+    "flow"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "稳定唯一标识，如 mark-01-1-15"
+    },
+    "version": {
+      "type": "string",
+      "description": "语义化版本，如 1.0.0"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "seriesId": {
+      "type": "string",
+      "description": "所属系列（若为单课可省略）"
+    },
+    "orderInSeries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "passage": {
+      "type": "object",
+      "required": [
+        "book",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "book": {
+          "type": "string",
+          "description": "书卷名，如 马可福音"
+        },
+        "start": {
+          "$ref": "#/$defs/verseRef"
+        },
+        "end": {
+          "$ref": "#/$defs/verseRef"
+        },
+        "translation": {
+          "type": "string",
+          "default": "和合本"
+        },
+        "boundaryChecked": {
+          "type": "boolean",
+          "description": "是否已核对段落边界（章节划分为后人所加）"
+        }
+      }
+    },
+    "genre": {
+      "type": "string",
+      "enum": [
+        "叙事",
+        "律法",
+        "诗歌",
+        "智慧",
+        "先知",
+        "福音书",
+        "书信",
+        "启示"
+      ]
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "初信",
+        "青少年",
+        "混合组",
+        "成熟信徒"
+      ],
+      "default": "混合组"
+    },
+    "bigIdea": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "主旨句：一个完整陈述句。整课的枢纽，所有环节为它服务。"
+    },
+    "objectives": {
+      "type": "object",
+      "required": [
+        "head",
+        "heart",
+        "hands"
+      ],
+      "additionalProperties": false,
+      "description": "三层目标，缺一不可",
+      "properties": {
+        "head": {
+          "type": "string",
+          "description": "认知：组员能说出什么"
+        },
+        "heart": {
+          "type": "string",
+          "description": "情感：组员会生出什么感受/看重"
+        },
+        "hands": {
+          "type": "string",
+          "description": "意志：组员会去做什么（须具体可想象）"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "immediate": {
+          "type": "string",
+          "description": "近上下文"
+        },
+        "book": {
+          "type": "string",
+          "description": "在本卷的功能"
+        },
+        "canonical": {
+          "type": "string",
+          "enum": [
+            "创造",
+            "堕落",
+            "以色列",
+            "基督",
+            "教会",
+            "新天新地"
+          ],
+          "description": "救赎历史位置"
+        },
+        "historicalBackground": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "只收录『不知道就读不懂』的背景"
+        }
+      }
+    },
+    "structure": {
+      "type": "array",
+      "description": "经文结构分析",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "verses",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "verses": {
+            "type": "string",
+            "description": "如 1-8"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "rationale": {
+            "type": "string",
+            "description": "分段依据"
+          }
+        }
+      }
+    },
+    "flow": {
+      "type": "array",
+      "description": "聚会流程，按时间顺序",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    },
+    "crossReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "purpose"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string",
+            "description": "为什么引它：以明解暗 / 对照 / 新约引用"
+          },
+          "readAloud": {
+            "type": "boolean",
+            "default": true,
+            "description": "现场是否要翻开读出"
+          }
+        }
+      }
+    },
+    "keyWords": {
+      "type": "array",
+      "maxItems": 2,
+      "description": "原文关键词。上限 2 个，且必须真正改变理解。",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface",
+          "gloss",
+          "whyItMatters"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string",
+            "description": "译文中的词"
+          },
+          "original": {
+            "type": "string"
+          },
+          "transliteration": {
+            "type": "string"
+          },
+          "gloss": {
+            "type": "string"
+          },
+          "whyItMatters": {
+            "type": "string",
+            "description": "不填此项则不应保留该词"
+          }
+        }
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "description": "预判的偏差与现场回应",
+      "items": {
+        "type": "object",
+        "required": [
+          "misreading",
+          "response"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "misreading": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "断章取义",
+              "描述当规范",
+              "过度寓意化",
+              "单词研究谬误",
+              "应许挪用",
+              "道德主义化",
+              "经历凌驾经文",
+              "文化时代错置",
+              "选择性引用",
+              "体系凌驾文本"
+            ]
+          },
+          "response": {
+            "type": "string",
+            "description": "现场可以这样说，用经文裁决而非权威裁决"
+          }
+        }
+      }
+    },
+    "disputedIssues": {
+      "type": "array",
+      "description": "本课可能触及的争议议题及其分级",
+      "items": {
+        "type": "object",
+        "required": [
+          "issue",
+          "tier"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "issue": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "A=基要真理必守 / B=重要但可差异 / C=个人自由不裁决"
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "view",
+                "basis"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "view": {
+                  "type": "string"
+                },
+                "basis": {
+                  "type": "string",
+                  "description": "经文依据"
+                }
+              }
+            }
+          },
+          "leaderScript": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "leaderSelfApplication": {
+      "type": "string",
+      "description": "带领者自己的 L3 承诺。缺此项视为备课未完成。"
+    },
+    "handout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prepCard": {
+          "type": "string",
+          "description": "会前预习卡内容（Markdown）"
+        },
+        "worksheet": {
+          "type": "string",
+          "description": "组员讲义内容（Markdown）"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "theologicalTradition": {
+          "type": "string",
+          "default": "福音派主流"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "草稿",
+            "已复核",
+            "已带过"
+          ]
+        }
+      }
+    },
+    "pastoralCare": {
+      "type": "object",
+      "description": "牧养预备。经文涉及创伤性内容（性暴力、自杀、虐待、丧亲、屠杀）时必填。带领者须在备课阶段读它，不是现场才想。",
+      "additionalProperties": false,
+      "required": [
+        "sensitivity",
+        "advanceNotice",
+        "boundaries"
+      ],
+      "properties": {
+        "sensitivity": {
+          "type": "string",
+          "description": "这段经文可能触碰到什么，以及为什么必须预先处理"
+        },
+        "advanceNotice": {
+          "type": "string",
+          "description": "会前须告知组员的内容——不可让人毫无预备地被经文击中"
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "现场纪律：不问什么、不做什么、不允许什么"
+        },
+        "referral": {
+          "type": "string",
+          "description": "超出带领者能力时的转介与后续跟进"
+        }
+      }
+    },
+    "factChecks": {
+      "type": "array",
+      "description": "事实核查。凡是组员当场能翻圣经核对的断言（计数、独特性、原文、背景、推算），都必须在此列出可查的证据。见 docs/08-事实核查.md。",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "type",
+          "evidence",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "断言本身，照讲义里的说法写"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "计数",
+              "独特性",
+              "原文",
+              "背景",
+              "推算"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "可核对的出处。计数类必须一处不落地列全。"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "经文明说",
+              "已核",
+              "推算"
+            ],
+            "description": "绝不可把「推算」标成「经文明说」"
+          },
+          "note": {
+            "type": "string",
+            "description": "限制条件、不确定性、现场提醒"
+          }
+        }
+      }
+    },
+    "drivingQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ask"
+      ],
+      "description": "本章的大问题：主旨句的问句形态。开场当钩子说出来——必须是开放的问句，不能是半个答案，否则会剧透观察。不是每章都有，没有就不写。",
+      "properties": {
+        "ask": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        }
+      }
+    },
+    "skeleton": {
+      "type": "array",
+      "description": "把大问题拆成的几个小问题；带领者的路线，不当众宣布。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ask"
+        ],
+        "properties": {
+          "ask": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "verseRef": {
+      "type": "object",
+      "required": [
+        "chapter",
+        "verse"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verse": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "回访",
+            "开场",
+            "朗读",
+            "初印象",
+            "观察",
+            "解释",
+            "神学综合",
+            "应用",
+            "承诺",
+            "代祷"
+          ]
+        },
+        "leaderNote": {
+          "type": "string",
+          "description": "给带领者的操作提示"
+        },
+        "readingMode": {
+          "type": "string",
+          "enum": [
+            "分角色",
+            "一人通读",
+            "两组对答",
+            "各自默读后齐读"
+          ],
+          "description": "仅 kind=朗读 时使用"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "cuttable": {
+          "type": "boolean",
+          "default": false,
+          "description": "超时可删。神学综合/应用/承诺 不得设为 true。"
+        },
+        "pastoralNote": {
+          "type": "string",
+          "description": "该环节专属的牧养提醒，优先于教学目标"
+        }
+      },
+      "description": "聚会里的一个环节。次序是固定的，长短不是——现场跟着讨论走，材料不写分钟数。"
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "text",
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "观察",
+            "解释",
+            "神学",
+            "神学综合",
+            "应用"
+          ],
+          "description": "归纳法层级。对应布鲁姆：观察=记忆理解 / 解释=分析 / 神学综合=评价 / 应用=创造"
+        },
+        "certainty": {
+          "type": "string",
+          "enum": [
+            "直读",
+            "推论",
+            "并陈"
+          ],
+          "description": "解释题文本确定度（直读=经文明说；推论=结合上下文推断；并陈=跨章或多解并陈）。严禁使用 A/B/C，以免与 disputedIssues.tier 神学议题分级混淆。"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": [
+            "事实性",
+            "分析性",
+            "张力性",
+            "个人性"
+          ],
+          "description": "提问坡度，一课内应由低到高"
+        },
+        "expectedAnswer": {
+          "type": "string"
+        },
+        "textualBasis": {
+          "type": "string",
+          "description": "答案在经文的哪一节。解释题必填。"
+        },
+        "followUps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "applicationDimension": {
+          "type": "string",
+          "enum": [
+            "信念",
+            "态度",
+            "行为",
+            "关系"
+          ],
+          "description": "仅 level=应用 时使用"
+        },
+        "core": {
+          "type": "boolean",
+          "default": true,
+          "description": "核心题：删掉它主旨句就站不住。这衡量对主旨的必要性，与难度无关——难度看 level。"
+        },
+        "depth": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "default": 0,
+          "description": "需要多少背景才答得出：0=只读这一章即可；1=需要本章前后的上下文；2=需要跨卷知识、原文或串珠。与 core 是两个独立的轴——核心题不等于容易的题。"
+        },
+        "alts": {
+          "type": "array",
+          "description": "换个问法：同一个点，另一条够得到的路。带领者看着屋里坐的是谁临时取用——这是现场调整，不是另一个版本。",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "type": "string",
+                "description": "什么时候换，例如「组里有初信」「带青少年」"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "serves": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "这道题服务于 skeleton 里的第几个小问题。答不出来的题，就是该砍的题。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": "解释"
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "required": [
+              "textualBasis"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

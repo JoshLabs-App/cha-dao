@@ -1,0 +1,95 @@
+{
+  "id": "EXAMPLE",
+  "version": "EXAMPLE",
+  "title": "EXAMPLE",
+  "passage": {
+    "book": "EXAMPLE",
+    "start": {
+      "chapter": 0,
+      "verse": 0
+    },
+    "end": {
+      "chapter": 0,
+      "verse": 0
+    },
+    "translation": "EXAMPLE",
+    "boundaryChecked": false
+  },
+  "genre": "EXAMPLE",
+  "audience": "EXAMPLE",
+  "durationMinutes": 0,
+  "bigIdea": "EXAMPLE",
+  "objectives": {
+    "head": "EXAMPLE",
+    "heart": "EXAMPLE",
+    "hands": "EXAMPLE"
+  },
+  "context": {
+    "immediate": "EXAMPLE",
+    "book": "EXAMPLE",
+    "canonical": "EXAMPLE",
+    "historicalBackground": [
+      "EXAMPLE"
+    ]
+  },
+  "structure": [
+    {
+      "label": "EXAMPLE",
+      "verses": "EXAMPLE",
+      "summary": "EXAMPLE",
+      "rationale": "EXAMPLE"
+    }
+  ],
+  "crossReferences": [
+    {
+      "ref": "EXAMPLE",
+      "purpose": "EXAMPLE",
+      "readAloud": false
+    }
+  ],
+  "keyWords": [
+    {
+      "surface": "EXAMPLE",
+      "original": "EXAMPLE",
+      "transliteration": "EXAMPLE",
+      "gloss": "EXAMPLE",
+      "whyItMatters": "EXAMPLE"
+    }
+  ],
+  "flow": [
+    {
+      "kind": "EXAMPLE",
+      "minutes": 0,
+      "leaderNote": "EXAMPLE",
+      "cuttable": false
+    }
+  ],
+  "pitfalls": [
+    {
+      "misreading": "EXAMPLE",
+      "type": "EXAMPLE",
+      "response": "EXAMPLE"
+    }
+  ],
+  "disputedIssues": [
+    {
+      "issue": "EXAMPLE",
+      "tier": "EXAMPLE",
+      "positions": [
+        {
+          "view": "EXAMPLE",
+          "basis": "EXAMPLE"
+        }
+      ],
+      "leaderScript": "EXAMPLE"
+    }
+  ],
+  "leaderSelfApplication": "EXAMPLE",
+  "meta": {
+    "author": "EXAMPLE",
+    "createdAt": "EXAMPLE",
+    "updatedAt": "EXAMPLE",
+    "theologicalTradition": "EXAMPLE",
+    "reviewStatus": "EXAMPLE"
+  }
+}

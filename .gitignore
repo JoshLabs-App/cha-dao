@@ -1,0 +1,41 @@
+# 构建产物与外置软链（外置至 /Users/you/Desktop/APP/TEMP/ChaDao-TEMP/，勿加尾斜杠）
+ios/build
+ios/.build
+android/build
+android/app/build
+android/.gradle
+android/local.properties
+.wrangler
+**/.wrangler
+node_modules
+__pycache__
+.DS_Store
+.cache
+
+# 出站产物：scripts/build_site.py 与 build_packs.py 生成（外置软链；禁止拼接回写源码目录 scripts/share.js）
+cd-site/public
+build
+scripts/share.js
+kernel/dist-pack
+kernel/node_modules
+
+# web/ 是 scripts/build.py 生成的；只留两份手写页（web/shots 外置软链）
+web/*
+web/shots
+!web/讲义页.html
+!web/速查-现场版.html
+
+# 音频体积大（约 145MB），不进 git
+*.wav
+*.mp3
+*.m4a
+
+# 本机会话与临时工作树
+.claude/worktrees
+.worktrees
+android/.kotlin
+
+# 定时任务产物（每晚速度体检 / 外链巡检），不进库（D-303 同款）
+docs/perf/nightly/
+docs/perf/runs/
+docs/links/

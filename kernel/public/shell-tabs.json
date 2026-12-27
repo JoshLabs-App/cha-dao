@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "slots": [
+    {
+      "id": "home",
+      "label": "今天",
+      "mode": "web",
+      "route": "#/",
+      "icon": "home",
+      "iconSvgPath": "M4 10.6 12 3.8l8 6.8v8.4a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.6H9.7v5.6H5.5A1.5 1.5 0 0 1 4 19v-8.4Z",
+      "showLabel": false
+    },
+    {
+      "id": "books",
+      "label": "书目",
+      "mode": "web",
+      "route": "#/books",
+      "icon": "books",
+      "iconSvgPath": "M5 4.5h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Zm6 0h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Zm5.2.7 3.8 13.7",
+      "showLabel": false
+    },
+    {
+      "id": "chapter",
+      "label": "当前章",
+      "mode": "web",
+      "route": "#/{book}/{chapter}",
+      "icon": "book-open",
+      "iconSvgPath": "M12 6.5c-1.8-1.3-4.6-1.8-7.5-1.5v13c2.9-.3 5.7.2 7.5 1.5m0-13c1.8-1.3 4.6-1.8 7.5-1.5v13c-2.9-.3-5.7.2-7.5 1.5m0-13v13",
+      "showLabel": false
+    },
+    {
+      "id": "plans",
+      "label": "日程",
+      "mode": "web",
+      "route": "#/plans",
+      "icon": "calendar",
+      "iconSvgPath": "M6 5h12a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V7.5A2.5 2.5 0 0 1 6 5ZM3.5 9.5h17M8 3.5v3M16 3.5v3",
+      "showLabel": false
+    },
+    {
+      "id": "me",
+      "label": "我的",
+      "mode": "web",
+      "route": "#/me",
+      "icon": "user",
+      "iconSvgPath": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 3.7a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM6.8 18.4a6.2 6.2 0 0 1 10.4 0",
+      "showLabel": false
+    }
+  ],
+  "drawerLinks": [
+    {
+      "id": "method",
+      "label": "归纳法方法论",
+      "caption": "十篇公开带领手册与提问库",
+      "mode": "external",
+      "url": "https://cd.askbible.me/method/",
+      "icon": "book-open"
+    },
+    {
+      "id": "askbible",
+      "label": "AskBible · 信仰平台",
+      "caption": "圣经五端矩阵 · 寻到 / 查到 / 听到 / 看到 / 诗歌",
+      "mode": "external",
+      "url": "https://askbible.me/",
+      "icon": "sparkles"
+    }
+  ]
+}

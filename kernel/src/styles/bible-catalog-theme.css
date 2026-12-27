@@ -1,0 +1,47 @@
+/* 共用圣经目录在查到里的主题：只给 --bcat-* 变量，样式本身在 kernel/src/shared/bible-catalog（正本在 01AskBible） */
+.bcat-root {
+  --bcat-z: 120;
+  --bcat-backdrop: var(--cd-scrim);
+  --bcat-panel-bg: var(--cd-ground);
+  --bcat-panel-image: none;
+  --bcat-panel-border: var(--cd-edge);
+  --bcat-shadow: var(--cd-ink-strong);
+  --bcat-ink: var(--cd-ink);
+  --bcat-ink-2: var(--cd-ink-2);
+  --bcat-ink-3: var(--cd-ink-muted);
+  --bcat-title-ink: var(--cd-clay-text);
+  --bcat-footer-ink: var(--cd-ink-2);
+  --bcat-on-accent: var(--cd-clay-ink);
+  --bcat-line: var(--cd-edge);
+  --bcat-surface: var(--cd-card);
+  --bcat-button-bg: var(--cd-card);
+  --bcat-focus: var(--cd-amber);
+  --bcat-body-height: min(600px, 66vh);
+  --bcat-pad-bottom: calc(0.85rem + max(env(safe-area-inset-bottom, 0px), var(--cd-safe-bottom, 0px)));
+  /* 书目页铺满到底栏上沿：和页面自己的底部留白同一个数 */
+  --bcat-embed-bottom: var(--cd-shell-pad-bottom);
+  --bcat-embed-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .bcat-root {
+    --bcat-embed-height: 100dvh;
+  }
+}
+
+/* 深色下分类色变浅，压在上面的字换成深色 */
+:root[data-theme="dark"] .bcat-root {
+  --bcat-on-accent: var(--cd-ground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bcat-root {
+    --bcat-on-accent: var(--cd-ground);
+  }
+}
+
+/* 书目页自己不滚，左右两栏各滚各的 */
+.cd-shell[data-route="books"] {
+  padding-left: 14px;
+  padding-right: 14px;
+}

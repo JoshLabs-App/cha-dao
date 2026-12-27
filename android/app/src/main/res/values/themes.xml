@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.ChaDao" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/parch</item>
+    </style>
+    <color name="parch">#ECD9B9</color>
+    <color name="icon_bg">#C9603F</color>
+</resources>

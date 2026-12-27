@@ -1,0 +1,191 @@
+/* 查到（01查到）全站单一系统色彩总表 · 唯一真源（tokens.css）
+ * 规则：业务 CSS / JS 严禁私自硬编码 #hex / rgb() / hsl()，统一引用 var(--cd-...)。
+ * 同时响应系统深浅色与显式 data-theme="light" / "dark"。 */
+:root {
+  --cd-ground: #FBF4E4;
+  --cd-card: #FFFDF7;
+  --cd-panel: #FBF6EC;
+  --cd-raised: #EFE6D5;
+  --cd-raised-hover: #E5D9C3;
+  --cd-stage: #ECE3D0;
+  --cd-edge: #EADFC6;
+  --cd-edge-strong: #D9CBB2;
+  --cd-hairline: rgba(44, 42, 36, 0.12);
+
+  --cd-ink: #2C2A24;
+  --cd-ink-strong: #241F18;
+  --cd-ink-2: #6B6456;
+  --cd-ink-muted: #867E6E;
+
+  --cd-amber: #E0A231;
+  --cd-amber-ink: #2C2A24;
+  --cd-amber-d: #B8801B;
+  --cd-amber-bg: #F8EBD1;
+
+  --cd-clay: #A44B2A;
+  --cd-clay-ink: #FFFDF7;
+  --cd-clay-text: #9A4929;
+  --cd-clay-bg: #F3E6D3;
+
+  --cd-danger: #B3261E;
+  --cd-leaf: #5C9040;
+
+  --cd-bar-bg: rgba(255, 253, 247, 0.94);
+  --cd-bar-subtle-bg: rgba(251, 246, 236, 0.88);
+  --cd-bar-shadow: 0 4px 18px rgba(44, 36, 24, 0.12);
+  --cd-modal-shadow: 0 20px 60px rgba(24, 19, 12, 0.26);
+  --cd-card-shadow: 0 6px 28px rgba(44, 36, 24, 0.10);
+  --cd-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --cd-scrim: rgba(20, 17, 13, 0.58);
+  --cd-overlay-bg: rgba(244, 236, 220, 0.94);
+
+  --cd-toast-bg: #241F18;
+  --cd-toast-fg: #FFFDF7;
+  --cd-url-bg: #F9EED8;
+  --cd-url-fg: #241F18;
+  --cd-copy-bg: #241F18;
+  --cd-copy-fg: #FFFDF7;
+
+  --cd-tabbar-bg: #EEE3D0;
+  --cd-tabbar-border: rgba(120, 90, 56, 0.24);
+  --cd-tabbar-shadow: 0 8px 26px rgba(44, 36, 24, 0.16);
+  --cd-tabbar-ink: rgba(44, 42, 36, 0.80);
+  --cd-tabbar-active-bg: rgba(169, 74, 44, 0.16);
+  --cd-tabbar-active-fg: #A94A2C;
+  --cd-ground-fade: rgba(251, 244, 228, 0);
+
+  --cd-hero-bg: #532D18;
+  --cd-hero-fg: #FEF8E9;
+  --cd-hero-sub: rgba(254, 248, 233, 0.78);
+  --cd-hero-pill-bg: rgba(254, 248, 233, 0.16);
+  --cd-hero-cta-bg: #FEF8E9;
+  --cd-hero-cta-fg: #532D18;
+
+  --cd-safe-top: env(safe-area-inset-top, 0px);
+  --cd-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --cd-shell-pad-bottom: 88px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cd-ground: #191713;
+    --cd-card: #221F19;
+    --cd-panel: #231F19;
+    --cd-raised: #312B22;
+    --cd-raised-hover: #41392E;
+    --cd-stage: #191612;
+    --cd-edge: #38322A;
+    --cd-edge-strong: #453D31;
+    --cd-hairline: rgba(255, 255, 255, 0.12);
+
+    --cd-ink: #F0EADD;
+    --cd-ink-strong: #F0EADD;
+    --cd-ink-2: #B5AC9A;
+    --cd-ink-muted: #B0A694;
+
+    --cd-amber: #E8B855;
+    --cd-amber-ink: #191713;
+    --cd-amber-d: #F0C36A;
+    --cd-amber-bg: #362B15;
+
+    --cd-clay: #AE4E2B;
+    --cd-clay-ink: #FFFDF7;
+    --cd-clay-text: #F0A67F;
+    --cd-clay-bg: #3C2A1E;
+
+    --cd-danger: #F2B8B5;
+    --cd-leaf: #7CB35B;
+
+    --cd-bar-bg: rgba(34, 31, 25, 0.94);
+    --cd-bar-subtle-bg: rgba(30, 27, 22, 0.88);
+    --cd-bar-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+    --cd-modal-shadow: 0 20px 60px rgba(0, 0, 0, 0.52);
+    --cd-card-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+    --cd-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --cd-scrim: rgba(8, 7, 5, 0.72);
+    --cd-overlay-bg: rgba(22, 19, 15, 0.95);
+
+    --cd-toast-bg: #2E241B;
+    --cd-toast-fg: #F5ECDC;
+    --cd-url-bg: #342B1D;
+    --cd-url-fg: #F5E8CE;
+    --cd-copy-bg: #E5B24C;
+    --cd-copy-fg: #1D1914;
+
+    --cd-tabbar-bg: #262019;
+    --cd-tabbar-border: rgba(235, 220, 195, 0.18);
+    --cd-tabbar-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+    --cd-tabbar-ink: rgba(240, 234, 221, 0.82);
+    --cd-tabbar-active-bg: rgba(233, 149, 120, 0.16);
+    --cd-tabbar-active-fg: #E99578;
+    --cd-ground-fade: rgba(25, 23, 19, 0);
+
+    --cd-hero-bg: #2E241B;
+    --cd-hero-fg: #F5ECDC;
+    --cd-hero-sub: #CFC1AA;
+    --cd-hero-pill-bg: rgba(245, 236, 220, 0.14);
+    --cd-hero-cta-bg: #E8B855;
+    --cd-hero-cta-fg: #191713;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cd-ground: #191713;
+  --cd-card: #221F19;
+  --cd-panel: #231F19;
+  --cd-raised: #312B22;
+  --cd-raised-hover: #41392E;
+  --cd-stage: #191612;
+  --cd-edge: #38322A;
+  --cd-edge-strong: #453D31;
+  --cd-hairline: rgba(255, 255, 255, 0.12);
+
+  --cd-ink: #F0EADD;
+  --cd-ink-strong: #F0EADD;
+  --cd-ink-2: #B5AC9A;
+  --cd-ink-muted: #B0A694;
+
+  --cd-amber: #E8B855;
+  --cd-amber-ink: #191713;
+  --cd-amber-d: #F0C36A;
+  --cd-amber-bg: #362B15;
+
+  --cd-clay: #AE4E2B;
+  --cd-clay-ink: #FFFDF7;
+  --cd-clay-text: #F0A67F;
+  --cd-clay-bg: #3C2A1E;
+
+  --cd-danger: #F2B8B5;
+  --cd-leaf: #7CB35B;
+
+  --cd-bar-bg: rgba(34, 31, 25, 0.94);
+  --cd-bar-subtle-bg: rgba(30, 27, 22, 0.88);
+  --cd-bar-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  --cd-modal-shadow: 0 20px 60px rgba(0, 0, 0, 0.52);
+  --cd-card-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+  --cd-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --cd-scrim: rgba(8, 7, 5, 0.72);
+  --cd-overlay-bg: rgba(22, 19, 15, 0.95);
+
+  --cd-toast-bg: #2E241B;
+  --cd-toast-fg: #F5ECDC;
+  --cd-url-bg: #342B1D;
+  --cd-url-fg: #F5E8CE;
+  --cd-copy-bg: #E5B24C;
+  --cd-copy-fg: #1D1914;
+
+  --cd-tabbar-bg: #262019;
+  --cd-tabbar-border: rgba(235, 220, 195, 0.18);
+  --cd-tabbar-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+  --cd-tabbar-ink: rgba(240, 234, 221, 0.82);
+  --cd-tabbar-active-bg: rgba(233, 149, 120, 0.16);
+  --cd-tabbar-active-fg: #E99578;
+  --cd-ground-fade: rgba(25, 23, 19, 0);
+
+  --cd-hero-bg: #2E241B;
+  --cd-hero-fg: #F5ECDC;
+  --cd-hero-sub: #CFC1AA;
+  --cd-hero-pill-bg: rgba(245, 236, 220, 0.14);
+  --cd-hero-cta-bg: #E8B855;
+  --cd-hero-cta-fg: #191713;
+}

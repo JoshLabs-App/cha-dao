@@ -36,3 +36,7 @@ The project name, logos and brand artwork are trademarks of JoshLabs and are
 ## Contributing / Security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+---
+
+**AskBible 官网 / Official site: [https://askbible.me](https://askbible.me)** · Built by [JoshLabs](https://joshlabs.app)

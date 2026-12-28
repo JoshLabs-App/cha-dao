@@ -1,10 +1,15 @@
-# ChaDao 查到 (open-source snapshot)
+# ChaDao 查到 
+
+> **Main development repository / 开发主仓（2026-12-27 迁移定版）** — formerly `cha-dao-oss`, now `JoshLabs-App/cha-dao`. The private archive is `cha-dao-old` (frozen backup, full history + content data). This repo is code + empty structure only: B-class content (lesson/scripture text, BGM/music tracks, art packs) is never committed here — the Gate workflow (gitleaks + content check) enforces it.
+>
+> 本仓为开发主仓（原 `cha-dao-oss`）；私有仓 `cha-dao-old` 为冻结备份。本仓只含代码与空结构，B 类内容（讲义/经文/BGM/美术）绝不入仓，Gate 门禁自动拦截。
+
 
 A small-group Bible study tool: a web kernel, native iOS/Android shells, a lesson schema and templates, and build scripts.
 
 小组查经工具：Web 内核、iOS/Android 原生壳、讲义 Schema 与模板、构建脚本。
 
-> This repository is a clean open-source snapshot: **code and empty content
+> This repository is a open-source main repository: **code and empty content
 > structure only**, with no commit history. Content data, internal documents
 > and credentials are excluded.
 >

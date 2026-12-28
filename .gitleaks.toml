@@ -1,8 +1,15 @@
-# Allowlist: *_KEY constants below are localStorage key names, not credentials.
-[allowlist]
+title = "gitleaks config"
+[extend]
+useDefault = true
+[[allowlists]]
 description = "localStorage key-name constants"
+regexTarget = "line"
 regexes = [
   '''(?i)(legacy_done_key|theology_key|route_key|pass_key|palette_key|exodus_key)\s*=\s*['"][a-z0-9._-]+['"]''',
   '''const KEY = ['"][a-z0-9._-]+['"]''',
   '''['"]-{8,}['"]''',
 ]
+[[allowlists]]
+description = "pack signing PUBLIC key (not a credential)"
+regexTarget = "line"
+regexes = ['''BEGIN PUBLIC KEY''', '''PACK_SIGNING_PUBLIC_KEY_PEM''']

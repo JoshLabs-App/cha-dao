@@ -307,7 +307,7 @@ export async function mountReaderView(
     const speakBtn = document.querySelector<HTMLElement>('#cd-nav-reader-tools [data-speak]');
     if (speakBtn) {
       speakBtn.classList.toggle('is-on', speaking);
-      speakBtn.innerHTML = speaking ? icon('pause', 17) : icon('play', 17);
+      speakBtn.innerHTML = speaking ? icon('pause', 20) : icon('play', 20);
     }
   }
 
@@ -358,11 +358,11 @@ export async function mountReaderView(
   const navTools = document.getElementById('cd-nav-reader-tools');
   if (navTools) {
     navTools.innerHTML = `
-      <button type="button" class="cd-ch-icon" data-prev ${hasPrev ? '' : 'disabled'} aria-label="上一章">${icon('chevron-left', 19)}</button>
-      <button type="button" class="cd-ch-icon" data-next ${hasNext ? '' : 'disabled'} aria-label="下一章">${icon('chevron-right', 19)}</button>
-      <button type="button" class="cd-ch-icon${penOn ? ' is-on' : ''}" data-pen aria-label="画笔">${icon('pencil', 18)}</button>
-      <button type="button" class="cd-ch-icon${speaking ? ' is-on' : ''}" data-speak aria-label="朗读">${speaking ? icon('pause', 17) : icon('play', 17)}</button>
-      <button type="button" class="cd-ch-icon" data-more aria-label="更多">${icon('ellipsis', 19)}</button>
+      <button type="button" class="cd-ch-icon" data-prev ${hasPrev ? '' : 'disabled'} aria-label="上一章">${icon('chevron-left', 22)}</button>
+      <button type="button" class="cd-ch-icon" data-next ${hasNext ? '' : 'disabled'} aria-label="下一章">${icon('chevron-right', 22)}</button>
+      <button type="button" class="cd-ch-icon${penOn ? ' is-on' : ''}" data-pen aria-label="画笔">${icon('pencil', 21)}</button>
+      <button type="button" class="cd-ch-icon${speaking ? ' is-on' : ''}" data-speak aria-label="朗读">${speaking ? icon('pause', 20) : icon('play', 20)}</button>
+      <button type="button" class="cd-ch-icon" data-more aria-label="更多">${icon('ellipsis', 22)}</button>
     `;
   }
 

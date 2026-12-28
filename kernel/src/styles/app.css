@@ -22,6 +22,9 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  /* App 式固定宽度：横向不晃（iOS WebView 橡皮筋横拉也锁住） */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   background: var(--cd-ground);
   color: var(--cd-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
@@ -288,6 +291,8 @@ body[data-kb-open="1"] .cd-tabbar,
 body[data-kb-open="1"]::after { display: none; }
 
 body[data-embed="1"] .cd-tabbar { display: none; }
+/* 嵌入宿主（寻到伴读浮层）已有返回与下载栏，不再叠自己的浮条 */
+body[data-embed="1"] .cd-companion-float { display: none; }
 body[data-embed="1"]::after { display: none; }
 body[data-embed="1"] .cd-shell {
   --cd-shell-pad-bottom: calc(28px + env(safe-area-inset-bottom));
@@ -468,8 +473,8 @@ body[data-embed="1"] .cd-shell {
 /* 接着查 / 章页 1:1 样式 */
 .cd-ch-tools { display: flex; align-items: center; gap: 2px; }
 .cd-ch-icon {
-  width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent;
-  color: var(--cd-ink-2); font-size: 18px; cursor: pointer;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--cd-ink-2); font-size: 21px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .cd-ch-icon.is-on { color: var(--cd-clay-text); background: var(--cd-clay-bg); }
@@ -752,3 +757,10 @@ html.cd-vt .cd-tabbar {
     animation: none !important;
   }
 }
+
+/* 窄屏顶栏：图标触摸高保持 44，宽收至 40，书名选择器可收缩，整行不溢出 */
+@media (max-width: 400px) {
+  .cd-ch-icon { width: 40px; }
+  .cd-ch-tools { gap: 0; }
+}
+.cd-nav-title { min-width: 0; }
